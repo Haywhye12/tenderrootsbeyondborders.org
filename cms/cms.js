@@ -514,7 +514,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const local = localStorage.getItem('trbb_team_members');
       if (local) {
         const parsed = JSON.parse(local);
-        allTeamMembers = parsed.filter(m => m.id !== 'grace_jerry' && m.name?.trim() !== 'Grace Jerry Udabor');
+        const removedIds = new Set(['grace_jerry', 'favour']);
+        const removedNames = new Set(['Grace Jerry Udabor', 'Mrs. Favour Shoyombo']);
+        allTeamMembers = parsed.filter(m => !removedIds.has(m.id) && !removedNames.has(m.name?.trim()));
         if (allTeamMembers.length !== parsed.length) {
           localStorage.setItem('trbb_team_members', JSON.stringify(allTeamMembers));
         }
@@ -555,15 +557,6 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Blantyre, Malawi',
             bio: 'Fellow in counselling, consultant, lecturer, and motivational speaker with deep passion for youth empowerment.',
             image: '../images/Stella_fowowe.webp'
-          },
-          {
-            id: 'favour',
-            name: 'Mrs. Favour Shoyombo',
-            role: 'Co-ordinator, Abuja - Nigeria',
-            category: 'coordinators',
-            location: 'Abuja, Nigeria',
-            bio: 'Dedicated administrator exemplifying care, compassion, and community leadership in Abuja.',
-            image: '../images/favour_shoyombo.webp'
           },
           {
             id: 'mobolaji',

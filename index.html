@@ -35,7 +35,7 @@
     content="IRS-approved 501(c)(3) nonprofit creating opportunities for new hope across the USA, Nigeria, and Malawi.">
   <meta name="twitter:image" content="https://tenderrootsbeyondborders.org/images/tr_logo.webp">
 
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
   <!-- Preconnect to Flutterwave Gateway Servers -->
   <link rel="preconnect" href="https://checkout.flutterwave.com">
   <link rel="preconnect" href="https://api.flutterwave.com">
@@ -200,9 +200,16 @@
     </div>
   </header>
 
-  <!-- Hero Parallax Section -->
+  <!-- Hero Parallax Carousel Section -->
   <section class="hero">
-    <div class="parallax-bg"></div>
+    <div class="parallax-bg hero-carousel" id="hero-carousel" aria-label="Tender Roots outreach highlights">
+      <div class="hero-slide active" style="background-image: url('images/malawi-cover.webp');" data-caption="Malawi Outreach &amp; Community Mission • Blantyre, Malawi"></div>
+      <div class="hero-slide" style="background-image: url('images/soap_malawi_1.webp');" data-caption="Malawi Soap Making Empowerment Class • Blantyre, Malawi"></div>
+      <div class="hero-slide" style="background-image: url('images/nail_malawi_1.webp');" data-caption="Malawi Nail Technology Vocational Training • Blantyre, Malawi"></div>
+      <div class="hero-slide" style="background-image: url('images/kersey_cover-1.webp');" data-caption="Kersey Homes Welfare Support • Ogbomoso, Nigeria"></div>
+      <div class="hero-slide" style="background-image: url('images/FB_IMG_1733439727867.webp');" data-caption="Maoni Orphanage Home Mission • Blantyre, Malawi"></div>
+      <div class="hero-slide" style="background-image: url('images/akute-cover.webp');" data-caption="Community Children's Care Outreach • Akute, Nigeria"></div>
+    </div>
     <div class="hero-overlay"></div>
 
     <!-- Floating Luminous Impact Pill (Left) -->
@@ -281,11 +288,24 @@
       </div>
     </div>
 
-    <!-- <a href="#about" class="scroll-indicator">
-      <div class="mouse-icon">
-        <div class="wheel"></div>
+    <!-- Hero Carousel Controls -->
+    <div class="hero-carousel-controls" aria-label="Hero slideshow controls">
+      <button type="button" class="hero-carousel-btn" id="hero-prev-btn" aria-label="Previous outreach photo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="hero-slide-caption" id="hero-slide-caption">Malawi Outreach &amp; Community Mission • Blantyre, Malawi</span>
+      <div class="hero-carousel-dots" role="tablist" aria-label="Choose outreach slide">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1: Malawi Community Mission" aria-selected="true"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2: Malawi Soap Making Empowerment" aria-selected="false"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3: Malawi Nail Technology Training" aria-selected="false"></button>
+        <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4: Kersey Homes Welfare Support" aria-selected="false"></button>
+        <button type="button" class="hero-dot" data-slide="4" aria-label="Slide 5: Maoni Orphanage Home Mission" aria-selected="false"></button>
+        <button type="button" class="hero-dot" data-slide="5" aria-label="Slide 6: Akute Community Outreach" aria-selected="false"></button>
       </div>
-    </a> -->
+      <button type="button" class="hero-carousel-btn" id="hero-next-btn" aria-label="Next outreach photo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
   </section>
 
   <!-- Section: About Overview -->
@@ -374,7 +394,7 @@
         <div class="card-glass program-card reveal" style="animation-delay: 0.1s;">
           <div class="program-thumb">
             <span class="program-tag">Intervention Pillar</span>
-            <img src="images/program_blossom.webp" alt="New Hope To-Blossom">
+            <img src="images/kersey_cover-1.webp" alt="New Hope To-Blossom Community Outreach">
           </div>
           <div>
             <h3 class="program-title">New Hope To-Blossom</h3>
@@ -391,9 +411,18 @@
 
         <!-- Program 2: Thrive -->
         <div class="card-glass program-card reveal" style="animation-delay: 0.2s;">
-          <div class="program-thumb">
+          <div class="program-thumb program-mini-carousel" data-interval="4000">
             <span class="program-tag" style="color: var(--accent-gold);">Empowerment Pillar</span>
-            <img src="images/program_thrive.webp" alt="Sprouting To-Thrive">
+            <img class="mini-slide active" src="images/soap_malawi_1.webp" alt="Malawi Soap Making Empowerment Class">
+            <img class="mini-slide" src="images/nail_malawi_1.webp" alt="Malawi Nail Technology Empowerment Class">
+            <img class="mini-slide" src="images/hair_malawi_1.webp" alt="Malawi Hair Styling Vocational Class">
+            <img class="mini-slide" src="images/soap_malawi_3.webp" alt="Malawi Empowerment Trainees Showcase">
+            <div class="mini-carousel-dots" aria-label="Malawi empowerment photos">
+              <button type="button" class="mini-dot active" data-index="0" aria-label="Soap making class"></button>
+              <button type="button" class="mini-dot" data-index="1" aria-label="Nail technology class"></button>
+              <button type="button" class="mini-dot" data-index="2" aria-label="Hair styling class"></button>
+              <button type="button" class="mini-dot" data-index="3" aria-label="Empowerment trainees"></button>
+            </div>
           </div>
           <div>
             <h3 class="program-title">Sprouting To-Thrive</h3>
@@ -412,7 +441,7 @@
         <div class="card-glass program-card reveal" style="animation-delay: 0.3s;">
           <div class="program-thumb">
             <span class="program-tag" style="color: var(--accent-mint);">Shelter &amp; Respite</span>
-            <img src="images/program_haven.webp" alt="Haven of New Hope">
+            <img src="images/mlw_7.webp" alt="Haven of New Hope Malawi Outreach">
           </div>
           <div>
             <h3 class="program-title">Haven of New Hope</h3>
@@ -803,7 +832,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=14"></script>
 </body>
 
 </html>

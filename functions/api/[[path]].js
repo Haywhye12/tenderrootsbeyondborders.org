@@ -88,15 +88,6 @@ let memoryDB = {
       image: '../images/Stella_fowowe.webp'
     },
     {
-      id: 'favour',
-      name: 'Mrs. Favour Shoyombo',
-      role: 'Co-ordinator, Abuja - Nigeria',
-      category: 'coordinators',
-      location: 'Abuja, Nigeria',
-      bio: 'Dedicated administrator exemplifying care, compassion, and community leadership in Abuja.',
-      image: '../images/favour_shoyombo.webp'
-    },
-    {
       id: 'mobolaji',
       name: 'Mobolaji Olajumoke Alade',
       role: 'Co-ordinator, Oyo State, Nigeria',

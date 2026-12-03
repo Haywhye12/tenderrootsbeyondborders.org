@@ -85,6 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
   loadDynamicMediaItems();
 
   /* ── Motion layer ── */
+  initHeroCarousel();
+  initProgramMiniCarousels();
   initMidPageParallax();
   initSectionInView();
   initMagneticButtons();
@@ -238,7 +240,7 @@ const programData = {
   blossom: {
     title: "New Hope To-Blossom",
     tag: "Socio-Economic Intervention Pillar",
-    image: "images/program_blossom.webp",
+    image: "images/kersey_cover-1.webp",
     description: "New Hope-To-Blossom is a socio-economic intervention program of TRBB that caters for the needs of vulnerable youths and adults whose demographics are growing rapidly in a global environment of insecurity and uncertainty. Most of the work of TRBB is predominantly focused on United States of America and Sub-Sahara Africa while we intend to expand our work to other mission-critical countries that mostly need our services.",
     outcomes: [
       "Educational supplies, textbooks, uniforms, and tuition sponsorship for orphans",
@@ -250,10 +252,10 @@ const programData = {
   thrive: {
     title: "Sprouting To-Thrive",
     tag: "Empowerment & Wellbeing Pillar",
-    image: "images/program_thrive.webp",
+    image: "images/soap_malawi_1.webp",
     description: "Sprouting-To-Thrive is the empowerment and total wellbeing program of TRBB that encompasses vocational and career training, girl child education, healthcare, therapy, health education, and nutritional education endeavors in the fulfillment of our strategic objectives.",
     outcomes: [
-      "Certified vocational technical workshops and micro-entrepreneurship grants",
+      "Hands-on vocational workshops in Malawi & Nigeria (soap making, nail technology, hair styling)",
       "Girl child educational protection & career development mentorship programs",
       "Health, hygiene, therapy, and nutritional education workshops in underserved cities",
       "Small business starter kits and ongoing mentoring"
@@ -262,7 +264,7 @@ const programData = {
   haven: {
     title: "Haven of New Hope",
     tag: "Respite & Shelter Pillar",
-    image: "images/program_haven.webp",
+    image: "images/mlw_7.webp",
     description: "Haven of New Hope is the provision of respite to the hurting, vulnerable, and homeless individuals to cater for their transitional room and board; while they are being counseled for proper placement into programs that will enable them to blossom and thrive again in their pursuits of happiness and prosperity in life.",
     outcomes: [
       "Safe, secure transitional room and board with wholesome daily nutritional meals",
@@ -297,12 +299,6 @@ const teamData = {
     tag: "Co-ordinator, Malawi — Regional Leadership",
     image: "images/Stella_fowowe.webp",
     description: `Pastor Stella Fowowe is a wife, mother, pastor, fellow in counselling, consultant, lecturer, motivational speaker, and a life coach with great passion for empowering the less-privileged, youth, and working with children.<br><br>She leads Tender Roots' international outreach operations in Blantyre, Malawi, coordinating essential room, board, and educational support programs at Maoni Orphanage Home.`
-  },
-  favour: {
-    title: "Mrs. Favour Shoyombo",
-    tag: "Co-ordinator, Abuja - Nigeria — Regional Leadership",
-    image: "images/favour_shoyombo.webp",
-    description: `Mrs. Favour Shoyombo is a remarkable individual who wears multiple hats with grace and dedication. As a loving wife and devoted mother, she exemplifies the values of family, care, and compassion.<br><br>A true role model, demonstrating that one can successfully balance the roles of a wife, mother, and administrator while still making a significant difference in the lives of those less fortunate. Her journey serves as a testament to the power of compassion and the profound impact that a single individual can have on their community.`
   },
   mobolaji: {
     title: "Mobolaji Olajumoke Alade",
@@ -840,6 +836,159 @@ function initKeyboardNav() {
         document.body.style.overflow = 'auto';
       }
     }
+  });
+}
+
+/* ==========================================================================
+   14A. HOME HERO OUTREACH CAROUSEL
+   ========================================================================== */
+function initHeroCarousel() {
+  const carousel = document.getElementById('hero-carousel');
+  if (!carousel) return;
+
+  const slides = Array.from(carousel.querySelectorAll('.hero-slide'));
+  const dots = Array.from(document.querySelectorAll('.hero-dot'));
+  const captionEl = document.getElementById('hero-slide-caption');
+  const prevBtn = document.getElementById('hero-prev-btn');
+  const nextBtn = document.getElementById('hero-next-btn');
+  const controls = document.querySelector('.hero-carousel-controls');
+
+  if (slides.length < 2) return;
+
+  let current = 0;
+  let timer = null;
+  let touchStartX = 0;
+  const INTERVAL = 5500;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const goTo = (index) => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === current);
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === current);
+      dot.setAttribute('aria-selected', i === current ? 'true' : 'false');
+    });
+    if (captionEl) {
+      const caption = slides[current].getAttribute('data-caption') || '';
+      captionEl.textContent = caption;
+    }
+  };
+
+  const stop = () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
+
+  const start = () => {
+    if (prefersReducedMotion) return;
+    stop();
+    timer = setInterval(() => goTo(current + 1), INTERVAL);
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      goTo(current - 1);
+      start();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      goTo(current + 1);
+      start();
+    });
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      goTo(i);
+      start();
+    });
+  });
+
+  if (controls) {
+    controls.addEventListener('mouseenter', stop);
+    controls.addEventListener('mouseleave', start);
+    controls.addEventListener('focusin', stop);
+    controls.addEventListener('focusout', start);
+  }
+
+  const heroSection = carousel.closest('.hero');
+  if (heroSection) {
+    heroSection.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    heroSection.addEventListener('touchend', (e) => {
+      const deltaX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(deltaX) > 45) {
+        goTo(deltaX < 0 ? current + 1 : current - 1);
+        start();
+      }
+    }, { passive: true });
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  goTo(0);
+  start();
+}
+
+/* ==========================================================================
+   14B. PROGRAM MINI PHOTO CAROUSELS (MALAWI EMPOWERMENT SHOWCASE)
+   ========================================================================== */
+function initProgramMiniCarousels() {
+  const carousels = document.querySelectorAll('.program-mini-carousel');
+  if (!carousels.length) return;
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  carousels.forEach((wrap) => {
+    const slides = Array.from(wrap.querySelectorAll('.mini-slide'));
+    const dots = Array.from(wrap.querySelectorAll('.mini-dot'));
+    const badge = wrap.querySelector('.mini-carousel-badge');
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer = null;
+    const interval = parseInt(wrap.getAttribute('data-interval'), 10) || 4000;
+
+    const show = (index) => {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((img, i) => img.classList.toggle('active', i === current));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+      if (badge) {
+        const label = slides[current].getAttribute('data-label');
+        if (label) badge.textContent = label;
+      }
+    };
+
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const start = () => {
+      if (prefersReducedMotion) return;
+      stop();
+      timer = setInterval(() => show(current + 1), interval);
+    };
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        show(i);
+        start();
+      });
+    });
+
+    wrap.addEventListener('mouseenter', stop);
+    wrap.addEventListener('mouseleave', start);
+
+    show(0);
+    start();
   });
 }
 
@@ -1836,7 +1985,9 @@ async function loadDynamicTeamMembers() {
   if (local) {
     try {
       const parsed = JSON.parse(local);
-      team = parsed.filter(m => m.id !== 'grace_jerry' && m.name?.trim() !== 'Grace Jerry Udabor');
+      const removedIds = new Set(['grace_jerry', 'favour']);
+      const removedNames = new Set(['Grace Jerry Udabor', 'Mrs. Favour Shoyombo']);
+      team = parsed.filter(m => !removedIds.has(m.id) && !removedNames.has(m.name?.trim()));
       if (team.length !== parsed.length) {
         localStorage.setItem('trbb_team_members', JSON.stringify(team));
       }

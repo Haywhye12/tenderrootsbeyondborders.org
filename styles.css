@@ -548,9 +548,10 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8rem 1.5rem 4rem;
+  padding: 8rem 1.5rem 6.5rem;
   overflow: hidden;
 }
 
@@ -582,20 +583,209 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   width: 100%;
   height: 120%;
-  background-image: url('images/hero_bg.webp');
+  background-image: url('images/malawi-cover.webp');
   background-size: cover;
   background-position: center;
-  filter: brightness(0.92) contrast(1.02);
+  filter: brightness(0.88) contrast(1.04);
   will-change: transform;
   transform: translate3d(0, 0, 0);
   z-index: 1;
 }
 
+/* Home Hero Photo Carousel */
+.hero-carousel {
+  background-image: none;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.15s ease-in-out, transform 6.5s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-carousel-controls {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.45rem 0.75rem;
+  background: rgba(10, 22, 18, 0.78);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: var(--radius-full);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero-carousel-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.hero-carousel-btn:hover {
+  background: var(--primary-emerald);
+  border-color: #34D399;
+  transform: scale(1.06);
+}
+
+.hero-slide-caption {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #E2E8F0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 340px;
+  letter-spacing: 0.01em;
+}
+
+.hero-carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.hero-dot.active {
+  width: 22px;
+  background: var(--primary-emerald);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 7.5rem 1.25rem 7rem;
+  }
+  .hero-slide-caption {
+    display: none;
+  }
+  .hero-carousel-controls {
+    bottom: 1.25rem;
+    padding: 0.4rem 0.65rem;
+  }
+}
+
+/* Program Card Mini Photo Carousel (Malawi Empowerment) */
+.program-mini-carousel {
+  position: relative;
+  overflow: hidden;
+}
+
+.program-mini-carousel--tall {
+  height: 480px;
+}
+
+@media (max-width: 768px) {
+  .program-mini-carousel--tall {
+    height: 280px;
+  }
+}
+
+.program-mini-carousel .mini-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.program-mini-carousel .mini-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mini-carousel-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 4;
+  background: rgba(16, 34, 27, 0.88);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.mini-carousel-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  background: rgba(10, 22, 18, 0.72);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mini-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.mini-dot.active {
+  width: 18px;
+  background: var(--accent-gold);
+}
+
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 35%, rgba(13, 26, 21, 0.05) 0%, rgba(13, 26, 21, 0.42) 55%, var(--bg-dark) 100%),
-              linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, transparent 42%, rgba(13, 26, 21, 0.82) 100%);
+  background: radial-gradient(ellipse at 50% 42%, rgba(7, 17, 13, 0.52) 0%, rgba(7, 17, 13, 0.72) 60%, var(--bg-dark) 100%),
+              linear-gradient(180deg, rgba(7, 17, 13, 0.68) 0%, rgba(7, 17, 13, 0.38) 42%, rgba(7, 17, 13, 0.88) 100%);
   z-index: 2;
 }
 
