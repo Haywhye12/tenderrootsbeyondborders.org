@@ -512,8 +512,13 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {}
     } else {
       const local = localStorage.getItem('trbb_team_members');
-      if (local) allTeamMembers = JSON.parse(local);
-      else {
+      if (local) {
+        const parsed = JSON.parse(local);
+        allTeamMembers = parsed.filter(m => m.id !== 'grace_jerry' && m.name?.trim() !== 'Grace Jerry Udabor');
+        if (allTeamMembers.length !== parsed.length) {
+          localStorage.setItem('trbb_team_members', JSON.stringify(allTeamMembers));
+        }
+      } else {
         allTeamMembers = [
           {
             id: 'aderoju',
@@ -552,15 +557,6 @@ document.addEventListener('DOMContentLoaded', () => {
             image: '../images/Stella_fowowe.webp'
           },
           {
-            id: 'grace_jerry',
-            name: 'Grace Jerry Udabor',
-            role: 'Co-ordinator, Edo State, Nigeria',
-            category: 'coordinators',
-            location: 'Benin City, Nigeria',
-            bio: 'MBA holder working with the Nigerian Tourism Development Authority, based in Benin City.',
-            image: '../images/Grace_jerry.webp'
-          },
-          {
             id: 'favour',
             name: 'Mrs. Favour Shoyombo',
             role: 'Co-ordinator, Abuja - Nigeria',
@@ -595,6 +591,15 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Ogun State, Nigeria',
             bio: 'CEO of Cakes’n GoodThings and convener of Gathering Of Deborahs, mentor to over 200 entrepreneurs.',
             image: '../images/temitayo_ifetogun-1.webp'
+          },
+          {
+            id: 'olawumi',
+            name: 'Mrs. Olawumi Foyinshade Oladimeji',
+            role: 'Co-ordinator, Ilorin Chapter, Nigeria',
+            category: 'coordinators',
+            location: 'Ilorin, Kwara State, Nigeria',
+            bio: 'Medical Laboratory Technician, author of Lively Hope, and co-anchor of Peaceful Home Ministries dedicated to mentoring widows and vulnerable families.',
+            image: '../images/olawumi_oladimeji.jpg'
           }
         ];
       }

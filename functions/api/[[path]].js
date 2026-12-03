@@ -88,15 +88,6 @@ let memoryDB = {
       image: '../images/Stella_fowowe.webp'
     },
     {
-      id: 'grace_jerry',
-      name: 'Grace Jerry Udabor',
-      role: 'Co-ordinator, Edo State, Nigeria',
-      category: 'coordinators',
-      location: 'Benin City, Nigeria',
-      bio: 'MBA holder working with the Nigerian Tourism Development Authority, based in Benin City.',
-      image: '../images/Grace_jerry.webp'
-    },
-    {
       id: 'favour',
       name: 'Mrs. Favour Shoyombo',
       role: 'Co-ordinator, Abuja - Nigeria',
@@ -131,6 +122,15 @@ let memoryDB = {
       location: 'Ogun State, Nigeria',
       bio: 'CEO of Cakes’n GoodThings and convener of Gathering Of Deborahs, mentor to over 200 entrepreneurs.',
       image: '../images/temitayo_ifetogun-1.webp'
+    },
+    {
+      id: 'olawumi',
+      name: 'Mrs. Olawumi Foyinshade Oladimeji',
+      role: 'Co-ordinator, Ilorin Chapter, Nigeria',
+      category: 'coordinators',
+      location: 'Ilorin, Kwara State, Nigeria',
+      bio: 'Medical Laboratory Technician, author of Lively Hope, and co-anchor of Peaceful Home Ministries dedicated to mentoring widows and vulnerable families.',
+      image: '../images/olawumi_oladimeji.jpg'
     }
   ],
   content: {

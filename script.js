@@ -138,30 +138,11 @@ function initParallaxEngine() {
 }
 
 /* ==========================================================================
-   2. 3D GLASSMOPHISM CARD TILT
+   2. 3D GLASSMOPHISM CARD TILT (DISABLED - PREVENTS FORM/SECTION MOVING AROUND)
    ========================================================================== */
 function init3DTiltCards() {
-  const cards = document.querySelectorAll('.card-glass, .program-card, .team-card');
-  
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      
-      const rotateX = (y - centerY) / 25;
-      const rotateY = (centerX - x) / 25;
-      
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(8px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-    });
-  });
+  // Disabled: Card perspective tilt caused donation forms and cards to rotate/twist unexpectedly
+  return;
 }
 
 /* ==========================================================================
@@ -317,12 +298,6 @@ const teamData = {
     image: "images/Stella_fowowe.webp",
     description: `Pastor Stella Fowowe is a wife, mother, pastor, fellow in counselling, consultant, lecturer, motivational speaker, and a life coach with great passion for empowering the less-privileged, youth, and working with children.<br><br>She leads Tender Roots' international outreach operations in Blantyre, Malawi, coordinating essential room, board, and educational support programs at Maoni Orphanage Home.`
   },
-  grace_jerry: {
-    title: "Grace Jerry Udabor",
-    tag: "Co-ordinator, Edo State, Nigeria — Regional Leadership",
-    image: "images/Grace_jerry.webp",
-    description: `Grace Jerry Udabor holds a Master’s degree in Business Administration (MBA). She works with the Nigerian Tourism Development Authority and is married with two sons.<br><br>Based in Benin City, Edo State, Nigeria, she coordinates Tender Roots' welfare visits and care packages to orphanages including Oge Iyebosa Orphanage Home and Cole Home in Benin City.`
-  },
   favour: {
     title: "Mrs. Favour Shoyombo",
     tag: "Co-ordinator, Abuja - Nigeria — Regional Leadership",
@@ -346,6 +321,12 @@ const teamData = {
     tag: "Co-ordinator, Ogun State, Nigeria — Regional Leadership",
     image: "images/temitayo_ifetogun-1.webp",
     description: `Temitayo Ifetogun is an event planner and vendor who has been in the cake, decoration, confectionery, and event industry for over 24 years. She is the CEO of Cakes’n GoodThings and convener of Gathering Of Deborahs. She attended College of Education, Ila Orangun, and Obafemi Awolowo University (OAU).<br><br>Temitayo has provided decoration services for Ekiti State Governor’s house and Corporate Affairs Commission in Lagos State. In her career, she has trained over 200 entrepreneurs. She is an avid lover of God who sees her organization as a value-providing and impact-making outlet.`
+  },
+  olawumi: {
+    title: "Mrs. Olawumi Foyinshade Oladimeji",
+    tag: "Co-ordinator, Ilorin Chapter, Nigeria — Regional Leadership",
+    image: "images/olawumi_oladimeji.jpg",
+    description: `Olawumi Foyinshade Oladimeji is an Associate Member of the Nigeria Institute of Technology and a practicing Medical Laboratory Technician with approximately two decades of clinical experience in the Nigerian civil service.<br><br>She is the author of <i>Lively Hope: A Widow's Testimony of God's Faithfulness In and Out of Season</i>, a book inspired by her personal experiences to encourage and strengthen others.<br><br>She is passionate about mentoring and supporting widows, widowers, and single parents as they rebuild their lives following bereavement, marital disappointments, and abandonment.<br><br>Together with her husband, Rev. Dr. Samuel Olu Oladimeji, she anchors Peaceful Home Ministries, through which they present a weekly radio broadcast promoting godly homes and peaceful family relationships.<br><br>She currently serves as the Coordinator of Tender Roots Beyond Borders Inc., Ilorin Chapter, where she is committed to promoting hope, compassion, and practical support for vulnerable families.<br><br>Her life and service are guided by her faith in God and her conviction that everyone deserves hope, dignity, and an opportunity for a better tomorrow.`
   }
 };
 
@@ -913,28 +894,11 @@ function initSectionInView() {
 }
 
 /* ==========================================================================
-   16. MAGNETIC BUTTONS — subtle cursor-attraction on primary CTAs
+   16. MAGNETIC BUTTONS (DISABLED - PREVENTS BUTTONS SHIFTING AROUND)
    ========================================================================== */
 function initMagneticButtons() {
-  /* Skip on touch devices */
-  if (window.matchMedia('(hover: none)').matches) return;
-
-  const magnets = document.querySelectorAll('.btn-primary, .btn-glass');
-
-  magnets.forEach(btn => {
-    btn.addEventListener('mousemove', (e) => {
-      const rect = btn.getBoundingClientRect();
-      const dx = e.clientX - (rect.left + rect.width  / 2);
-      const dy = e.clientY - (rect.top  + rect.height / 2);
-      btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.22}px) scale(1.04)`;
-    });
-
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-      btn.style.transition = 'transform 0.45s cubic-bezier(0.16,1,0.3,1)';
-      setTimeout(() => { btn.style.transition = ''; }, 460);
-    });
-  });
+  // Disabled: Cursor magnetic movement caused buttons and CTAs to shift/move around
+  return;
 }
 
 /* ==========================================================================
@@ -1063,28 +1027,11 @@ function initHeroWordRotator() {
 }
 
 /* ==========================================================================
-   18. IMAGE REVEAL TILT — subtle perspective tilt on all content images
-       as the mouse moves over their containing section.
+   18. IMAGE REVEAL TILT (DISABLED - PREVENTS IMAGES/SECTIONS TILTING)
    ========================================================================== */
 function initImageRevealTilt() {
-  if (window.matchMedia('(hover: none)').matches) return;
-
-  const wrappers = document.querySelectorAll('.about-image-wrapper, .program-thumb, .outreach-img-wrap');
-
-  wrappers.forEach(wrap => {
-    wrap.addEventListener('mousemove', (e) => {
-      const rect  = wrap.getBoundingClientRect();
-      const x     = (e.clientX - rect.left) / rect.width  - 0.5;
-      const y     = (e.clientY - rect.top)  / rect.height - 0.5;
-      wrap.style.transform = `perspective(700px) rotateY(${x * 7}deg) rotateX(${-y * 6}deg) scale3d(1.02,1.02,1.02)`;
-    });
-
-    wrap.addEventListener('mouseleave', () => {
-      wrap.style.transform = '';
-      wrap.style.transition = 'transform 0.55s cubic-bezier(0.16,1,0.3,1)';
-      setTimeout(() => { wrap.style.transition = ''; }, 560);
-    });
-  });
+  // Disabled: Perspective tilt caused images and surrounding sections to rotate/tilt
+  return;
 }
 
 /* ==========================================================================
@@ -1218,9 +1165,51 @@ function initFlutterwaveDonations() {
 
   if (!isDonatePage) return;
 
-  const amountChips = document.querySelectorAll('.amount-chip');
-  const customAmountWrap = document.getElementById('custom-amount-wrap');
+  // Enforce zero transform on all donate cards and columns
+  document.querySelectorAll('.donate-card-wrap, .donate-info-card, .donate-form-col, .donate-info-col, .card-glass').forEach(el => {
+    el.style.transform = 'none';
+  });
+
+  // Donation Mode Tabs (Give Online vs Direct Bank Transfer)
+  const modeTabs = document.querySelectorAll('.donation-mode-tab');
+  const viewOnline = document.getElementById('view-online-donate');
+  const viewBank = document.getElementById('view-bank-donate');
+  const switchToBankBtns = document.querySelectorAll('.switch-to-bank-btn');
+  const switchToOnlineBtns = document.querySelectorAll('.switch-to-online-btn');
+
+  function setDonationMode(mode) {
+    modeTabs.forEach(t => {
+      const isActive = t.getAttribute('data-mode') === mode;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+    if (viewOnline && viewBank) {
+      if (mode === 'bank') {
+        viewOnline.style.display = 'none';
+        viewBank.style.display = 'grid';
+      } else {
+        viewOnline.style.display = 'grid';
+        viewBank.style.display = 'none';
+      }
+    }
+  }
+
+  modeTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const mode = tab.getAttribute('data-mode');
+      setDonationMode(mode);
+    });
+  });
+
+  switchToBankBtns.forEach(b => b.addEventListener('click', () => {
+    setDonationMode('bank');
+  }));
+  switchToOnlineBtns.forEach(b => b.addEventListener('click', () => {
+    setDonationMode('online');
+  }));
+
   const customAmountInput = document.getElementById('donation-custom-amount');
+  const customCurrencySymbol = document.getElementById('custom-currency-symbol');
   const currencyPills = document.querySelectorAll('.currency-pill');
   const submitBtn = document.getElementById('flutterwave-submit-btn');
   const programSelect = document.getElementById('donation-program-select');
@@ -1230,19 +1219,115 @@ function initFlutterwaveDonations() {
   const frequencyBtns = document.querySelectorAll('.frequency-btn');
   const gatewayBtns = document.querySelectorAll('.gateway-btn');
   const securityFootText = document.getElementById('security-foot-text');
+  const impactCard = document.getElementById('donation-impact-card');
+  const impactText = document.getElementById('donation-impact-text');
+  const formAlert = document.getElementById('donation-form-error');
+
+  const currencyPresets = {
+    USD: {
+      symbol: '$',
+      placeholder: 'Enter amount to donate (e.g. 50, 100...)',
+      impacts: {
+        25: "📚 <strong>$25</strong> provides learning supplies &amp; textbooks for 2 vulnerable children.",
+        50: "🍲 <strong>$50</strong> delivers essential emergency food &amp; nutrition pack for a family.",
+        100: "🎓 <strong>$100</strong> sponsors 1 full school term tuition, uniform &amp; books for an orphan child.",
+        250: "💼 <strong>$250</strong> provides vocational startup equipment (sewing / catering kit) for a single mother.",
+        500: "🏥 <strong>$500</strong> funds transitional shelter support and medical care for vulnerable families."
+      }
+    },
+    NGN: {
+      symbol: '₦',
+      placeholder: 'Enter amount to donate (e.g. 25,000, 50,000...)',
+      impacts: {
+        15000: "📚 <strong>₦15,000</strong> provides learning supplies &amp; notebooks for 2 children.",
+        35000: "🍲 <strong>₦35,000</strong> delivers an emergency family food and grocery pack.",
+        75000: "🎓 <strong>₦75,000</strong> sponsors 1 full school term tuition, uniform &amp; supplies for an orphan.",
+        150000: "💼 <strong>₦150,000</strong> provides vocational empowerment &amp; trade starter tools for a widow.",
+        300000: "🏥 <strong>₦300,000</strong> funds comprehensive community healthcare and relief outreach."
+      }
+    },
+    MWK: {
+      symbol: 'MK ',
+      placeholder: 'Enter amount to donate (e.g. 50,000, 100,000...)',
+      impacts: {
+        30000: "📚 <strong>MK 30,000</strong> provides learning materials &amp; textbooks in Malawi.",
+        60000: "🍲 <strong>MK 60,000</strong> delivers maize rations &amp; emergency nutrition for a family.",
+        120000: "🎓 <strong>MK 120,000</strong> sponsors 1 term tuition &amp; school uniform for an orphan.",
+        250000: "💼 <strong>MK 250,000</strong> provides agricultural seeds and micro-grant equipment.",
+        500000: "🏥 <strong>MK 500,000</strong> funds medical clinic operations and respite care."
+      }
+    },
+    GBP: {
+      symbol: '£',
+      placeholder: 'Enter amount to donate (e.g. 40, 80...)',
+      impacts: {
+        20: "📚 <strong>£20</strong> provides learning supplies &amp; school books for children.",
+        40: "🍲 <strong>£40</strong> delivers emergency groceries and nutrition for a family.",
+        80: "🎓 <strong>£80</strong> sponsors 1 full school term tuition &amp; uniform for an orphan child.",
+        200: "💼 <strong>£200</strong> provides vocational sewing or catering startup equipment.",
+        400: "🏥 <strong>£400</strong> supports transitional respite shelter and medical outreach."
+      }
+    },
+    EUR: {
+      symbol: '€',
+      placeholder: 'Enter amount to donate (e.g. 50, 100...)',
+      impacts: {
+        25: "📚 <strong>€25</strong> provides learning supplies &amp; school books for children.",
+        50: "🍲 <strong>€50</strong> delivers emergency groceries and nutrition for a family.",
+        100: "🎓 <strong>€100</strong> sponsors 1 full school term tuition &amp; uniform for an orphan child.",
+        250: "💼 <strong>€250</strong> provides vocational sewing or catering startup equipment.",
+        500: "🏥 <strong>€500</strong> supports transitional respite shelter and medical outreach."
+      }
+    }
+  };
 
   let selectedCurrency = 'USD';
-  let selectedAmount = customAmountInput ? customAmountInput.value : '';
   let selectedFrequency = 'once';
   let selectedGateway = 'flutterwave';
-  
-  const currencyPresets = {
-    USD: { symbol: '$' },
-    GBP: { symbol: '£' },
-    EUR: { symbol: '€' },
-    NGN: { symbol: '₦' },
-    MWK: { symbol: 'MK ' }
-  };
+
+  function showError(msg, targetInput) {
+    if (formAlert) {
+      formAlert.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span>${msg}</span>`;
+      formAlert.style.display = 'flex';
+      formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    if (targetInput) {
+      targetInput.focus();
+      targetInput.style.borderColor = '#EF4444';
+      targetInput.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.35)';
+      setTimeout(() => {
+        targetInput.style.borderColor = '';
+        targetInput.style.boxShadow = '';
+      }, 3500);
+    }
+  }
+
+  function clearError() {
+    if (formAlert) {
+      formAlert.style.display = 'none';
+      formAlert.textContent = '';
+    }
+  }
+
+  [donorNameInput, donorEmailInput, customAmountInput].forEach(inp => {
+    if (inp) inp.addEventListener('input', clearError);
+  });
+
+  function updateImpactDisplay(amt) {
+    if (!impactCard || !impactText) return;
+    const config = currencyPresets[selectedCurrency] || currencyPresets.USD;
+    const num = parseFloat(amt);
+    if (!amt || isNaN(num) || num <= 0) {
+      impactCard.style.display = 'none';
+      return;
+    }
+    impactCard.style.display = 'flex';
+    if (config.impacts && config.impacts[num]) {
+      impactText.innerHTML = config.impacts[num];
+    } else {
+      impactText.innerHTML = `🌟 <strong>${config.symbol}${num.toLocaleString()}</strong> makes a direct, life-changing difference for vulnerable orphans and families.`;
+    }
+  }
 
   // Gateway Selection (Flutterwave vs PayPal)
   gatewayBtns.forEach(btn => {
@@ -1262,6 +1347,7 @@ function initFlutterwaveDonations() {
           securityFootText.textContent = '256-Bit SSL Encrypted. Supports Cards, Apple Pay, Google Pay, Mobile Money & Bank Transfer via Flutterwave.';
         }
       }
+      clearError();
       updateSubmitBtnText();
     });
   });
@@ -1276,31 +1362,35 @@ function initFlutterwaveDonations() {
     });
   });
 
-  // Function to update currency label when currency changes
+  // Currency Selection
   function updateCurrencyDisplay(curr) {
     const config = currencyPresets[curr] || currencyPresets.USD;
+    if (customCurrencySymbol) customCurrencySymbol.textContent = config.symbol.trim();
     if (amountLabel) {
       amountLabel.textContent = `Enter Donation Amount (${config.symbol.trim()}) *`;
     }
     if (customAmountInput) {
-      selectedAmount = customAmountInput.value;
+      customAmountInput.placeholder = config.placeholder || `Enter amount (${config.symbol.trim()})`;
     }
+    updateImpactDisplay(customAmountInput ? customAmountInput.value : '');
     updateSubmitBtnText();
   }
 
-  // Currency selection
   currencyPills.forEach(pill => {
     pill.addEventListener('click', () => {
       currencyPills.forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       selectedCurrency = pill.getAttribute('data-currency');
+      if (getCookieConsent() === 'accepted') {
+        try { localStorage.setItem('trbb_preferred_currency', selectedCurrency); } catch (e) {}
+      }
       updateCurrencyDisplay(selectedCurrency);
     });
   });
 
   if (customAmountInput) {
     customAmountInput.addEventListener('input', () => {
-      selectedAmount = customAmountInput.value;
+      updateImpactDisplay(customAmountInput.value);
       updateSubmitBtnText();
     });
   }
@@ -1308,11 +1398,12 @@ function initFlutterwaveDonations() {
   function updateSubmitBtnText() {
     if (!submitBtn) return;
     const config = currencyPresets[selectedCurrency] || currencyPresets.USD;
-    const num = parseFloat(selectedAmount);
-    const formattedAmt = selectedAmount && !isNaN(num) ? `${config.symbol}${num.toLocaleString()}` : (selectedAmount ? `${config.symbol}${selectedAmount}` : '');
+    const val = customAmountInput ? customAmountInput.value.trim() : '';
+    const num = parseFloat(val);
+    const formattedAmt = val && !isNaN(num) && num > 0 ? ` ${config.symbol}${num.toLocaleString()}` : '';
     const freqLabel = selectedFrequency === 'monthly' ? ' Monthly' : '';
     const gatewayLabel = selectedGateway === 'paypal' ? ' with PayPal' : '';
-    submitBtn.innerHTML = `<span>Proceed to Pay ${formattedAmt}${freqLabel}${gatewayLabel}</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+    submitBtn.innerHTML = `<span>Proceed to Pay${formattedAmt}${freqLabel}${gatewayLabel}</span> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
   }
 
   function resetSubmitBtn() {
@@ -1322,29 +1413,46 @@ function initFlutterwaveDonations() {
     updateSubmitBtnText();
   }
 
+  // Restore saved currency preference only if user accepted functional cookies
+  let initialCurrency = 'USD';
+  if (getCookieConsent() === 'accepted') {
+    try {
+      const savedCurr = localStorage.getItem('trbb_preferred_currency');
+      if (savedCurr && currencyPresets[savedCurr]) {
+        initialCurrency = savedCurr;
+      }
+    } catch (e) {}
+  }
+  selectedCurrency = initialCurrency;
+  currencyPills.forEach(p => {
+    p.classList.toggle('active', p.getAttribute('data-currency') === initialCurrency);
+  });
+
+  // Initialize display on load
+  updateCurrencyDisplay(initialCurrency);
+  updateSubmitBtnText();
+
   // Submit payment to selected gateway (Flutterwave or PayPal)
   if (submitBtn) {
     submitBtn.addEventListener('click', (e) => {
       e.preventDefault();
+      clearError();
 
       const name = donorNameInput ? donorNameInput.value.trim() : '';
       const email = donorEmailInput ? donorEmailInput.value.trim() : '';
       const program = programSelect ? programSelect.value : 'General Mission Fund';
 
+      const numericAmount = parseFloat(customAmountInput ? customAmountInput.value.trim() : '');
+      if (!numericAmount || isNaN(numericAmount) || numericAmount <= 0) {
+        showError('Please enter the donation amount you would like to give.', customAmountInput);
+        return;
+      }
       if (!name) {
-        alert('Please enter your full name.');
-        if (donorNameInput) donorNameInput.focus();
+        showError('Please enter your full name.', donorNameInput);
         return;
       }
       if (!email || !email.includes('@')) {
-        alert('Please enter a valid email address.');
-        if (donorEmailInput) donorEmailInput.focus();
-        return;
-      }
-
-      const numericAmount = parseFloat(selectedAmount);
-      if (!numericAmount || numericAmount <= 0) {
-        alert('Please select or enter a valid donation amount.');
+        showError('Please enter a valid email address so we can send your official tax receipt.', donorEmailInput);
         return;
       }
 
@@ -1386,7 +1494,7 @@ function initFlutterwaveDonations() {
         const paypalForm = document.createElement('form');
         paypalForm.method = 'POST';
         paypalForm.action = 'https://www.paypal.com/cgi-bin/webscr';
-        paypalForm.target = '_blank';
+        paypalForm.target = '_self'; // Opens directly without popup blocker obstruction
 
         // Use USD fallback if currency is not directly supported by PayPal
         const paypalCurrency = (selectedCurrency === 'NGN' || selectedCurrency === 'MWK') ? 'USD' : selectedCurrency;
@@ -1423,7 +1531,7 @@ function initFlutterwaveDonations() {
       // FLUTTERWAVE PAYMENT GATEWAY BRANCH
       // ==========================================
       if (typeof FlutterwaveCheckout !== 'function') {
-        alert('Flutterwave payment gateway is loading. Please check your internet connection and try again.');
+        showError('Payment gateway is still loading. Please check your internet connection and try again.', null);
         return;
       }
 
@@ -1500,7 +1608,16 @@ function initFlutterwaveDonations() {
             localStorage.setItem('trbb_transactions_log', JSON.stringify(localLog));
           } catch (e) {}
 
-          alert(`Thank you, ${name}! Your donation of ${selectedCurrency} ${numericAmount} to Tender Roots Beyond Borders Inc. was successful.\nTransaction Ref: ${flwRef}`);
+          if (formAlert) {
+            formAlert.style.background = 'rgba(16, 185, 129, 0.2)';
+            formAlert.style.borderColor = 'rgba(52, 211, 153, 0.6)';
+            formAlert.style.color = '#34D399';
+            formAlert.innerHTML = `🎉 <strong>Thank you, ${name}!</strong> Your donation of ${selectedCurrency} ${numericAmount.toLocaleString()} to Tender Roots Beyond Borders Inc. was completed successfully.<br><small style="color: #FFF; opacity: 0.85;">Transaction Ref: ${flwRef} • An official IRS 501(c)(3) tax receipt is being emailed to ${email}.</small>`;
+            formAlert.style.display = 'block';
+            formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          } else {
+            alert(`Thank you, ${name}! Your donation of ${selectedCurrency} ${numericAmount} to Tender Roots Beyond Borders Inc. was successful.\nTransaction Ref: ${flwRef}`);
+          }
         },
         onclose: function() {
           clearTimeout(loadSafetyTimer);
@@ -1515,8 +1632,30 @@ function initFlutterwaveDonations() {
 /* ==========================================================================
    22. COOKIE CONSENT BANNER CONTROLLER
    ========================================================================== */
+function getCookieConsent() {
+  try {
+    const stored = localStorage.getItem('trbb_cookie_consent');
+    if (stored === 'accepted' || stored === 'essential') return stored;
+  } catch (e) {}
+
+  const match = document.cookie.match(/(?:^|;\s*)trbb_cookie_consent=(accepted|essential)(?:;|$)/);
+  return match ? match[1] : null;
+}
+
+function setCookieConsent(value) {
+  try {
+    localStorage.setItem('trbb_cookie_consent', value);
+    if (value === 'essential') {
+      localStorage.removeItem('trbb_preferred_currency');
+    }
+  } catch (e) {}
+
+  const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `trbb_cookie_consent=${value}; path=/; max-age=31536000; SameSite=Lax${secureFlag}`;
+}
+
 function initCookieConsent() {
-  const existingConsent = localStorage.getItem('trbb_cookie_consent');
+  const existingConsent = getCookieConsent();
 
   // Inject Cookie Banner HTML if not present
   let banner = document.getElementById('cookie-banner');
@@ -1524,8 +1663,12 @@ function initCookieConsent() {
     banner = document.createElement('div');
     banner.id = 'cookie-banner';
     banner.className = 'cookie-banner-wrap';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-live', 'polite');
+    banner.setAttribute('aria-label', 'Cookie consent preferences');
     banner.innerHTML = `
       <div class="cookie-banner-card">
+        <button type="button" id="cookie-close-btn" class="cookie-close-btn" aria-label="Close cookie banner">&times;</button>
         <div class="cookie-text-wrap">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" style="flex-shrink: 0;"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5 10 10 0 0 0 0 0z"></path><path d="M8.5 8.5v.01"></path><path d="M16 15.5v.01"></path><path d="M12 12v.01"></path><path d="M11 17v.01"></path><path d="M7 14v.01"></path></svg>
           <p>We use essential cookies and payment security technologies to ensure an optimal experience. Learn more in our <a href="${fixAssetPath('privacy/')}">Privacy &amp; Cookie Policy</a>.</p>
@@ -1539,23 +1682,70 @@ function initCookieConsent() {
     document.body.appendChild(banner);
   }
 
-  const showBanner = () => banner.classList.add('show');
+  const syncConsentUI = (consentValue) => {
+    const acceptBtn = document.getElementById('cookie-accept-btn');
+    const declineBtn = document.getElementById('cookie-decline-btn');
+    if (acceptBtn) acceptBtn.classList.toggle('is-selected', consentValue === 'accepted');
+    if (declineBtn) declineBtn.classList.toggle('is-selected', consentValue === 'essential');
+
+    const statusEl = document.getElementById('cookie-consent-status');
+    if (statusEl) {
+      if (consentValue === 'accepted') {
+        statusEl.textContent = 'Accepted All Cookies';
+        statusEl.dataset.state = 'accepted';
+      } else if (consentValue === 'essential') {
+        statusEl.textContent = 'Essential Cookies Only';
+        statusEl.dataset.state = 'essential';
+      } else {
+        statusEl.textContent = 'Not yet selected';
+        statusEl.dataset.state = 'unset';
+      }
+    }
+  };
+
+  const showBanner = () => {
+    syncConsentUI(getCookieConsent());
+    banner.classList.add('show');
+  };
   const hideBanner = () => banner.classList.remove('show');
 
-  if (!existingConsent) {
-    setTimeout(showBanner, 1500);
+  syncConsentUI(existingConsent);
+
+  if (!existingConsent || window.location.hash === '#cookies') {
+    setTimeout(showBanner, window.location.hash === '#cookies' ? 300 : 1500);
   }
 
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#cookies') {
+      showBanner();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && banner.classList.contains('show')) {
+      hideBanner();
+    }
+  });
+
   document.addEventListener('click', (e) => {
-    if (e.target && e.target.id === 'cookie-accept-btn') {
-      localStorage.setItem('trbb_cookie_consent', 'accepted');
+    if (e.target.closest('#cookie-accept-btn')) {
+      setCookieConsent('accepted');
+      syncConsentUI('accepted');
       hideBanner();
+      return;
     }
-    if (e.target && e.target.id === 'cookie-decline-btn') {
-      localStorage.setItem('trbb_cookie_consent', 'essential');
+    if (e.target.closest('#cookie-decline-btn')) {
+      setCookieConsent('essential');
+      syncConsentUI('essential');
       hideBanner();
+      return;
     }
-    if (e.target && (e.target.classList.contains('open-cookie-settings') || e.target.getAttribute('href') === '#cookies')) {
+    if (e.target.closest('#cookie-close-btn')) {
+      hideBanner();
+      return;
+    }
+    const trigger = e.target.closest('.open-cookie-settings, a[href="#cookies"]');
+    if (trigger) {
       e.preventDefault();
       showBanner();
     }
@@ -1644,7 +1834,13 @@ async function loadDynamicTeamMembers() {
   // 1. Check local storage first (instant & eliminates 404 console noise on static hosts)
   const local = localStorage.getItem('trbb_team_members');
   if (local) {
-    try { team = JSON.parse(local); } catch (e) {}
+    try {
+      const parsed = JSON.parse(local);
+      team = parsed.filter(m => m.id !== 'grace_jerry' && m.name?.trim() !== 'Grace Jerry Udabor');
+      if (team.length !== parsed.length) {
+        localStorage.setItem('trbb_team_members', JSON.stringify(team));
+      }
+    } catch (e) {}
   }
 
   // 2. Fallback to API only if not in a static dev server environment

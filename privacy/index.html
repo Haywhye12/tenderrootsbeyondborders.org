@@ -23,7 +23,7 @@
   <meta property="og:site_name" content="Tender Roots Beyond Borders Inc.">
   <meta property="og:image" content="https://tenderrootsbeyondborders.org/images/tr_logo.webp">
 
-  <link rel="stylesheet" href="../styles.css?v=12">
+  <link rel="stylesheet" href="../styles.css?v=19">
   <!-- Flutterwave Inline Checkout SDK -->
   <script src="https://checkout.flutterwave.com/v3.js"></script>
 </head>
@@ -144,21 +144,29 @@
           <strong style="color: var(--accent-mint);">We do not sell, trade, rent, or share donor personal information</strong> with any third-party commercial entities under any circumstances. Donor contact details (such as name, email address, mailing address, and phone number) are strictly used for issuing tax receipts, acknowledging contributions, and providing updates regarding our humanitarian missions.
         </p>
 
-        <h2 style="color: #FFF; font-size: 1.5rem; margin-bottom: 1rem;">3. Secure Payment Gateway (Flutterwave)</h2>
+        <h2 style="color: #FFF; font-size: 1.5rem; margin-bottom: 1rem;">3. Secure Payment Gateways (Flutterwave &amp; PayPal)</h2>
         <p style="margin-bottom: 1.5rem;">
-          All online financial transactions and donations processed on our website are securely handled by <strong style="color: #FFF;">Flutterwave Inc.</strong>, a PCI-DSS Level 1 certified global payment gateway. 
+          All online financial transactions and donations processed on our website are securely handled by <strong style="color: #FFF;">Flutterwave Inc.</strong> and <strong style="color: #FFF;">PayPal</strong>, PCI-DSS compliant global payment gateways. 
           TRBB does not collect, store, or process your credit card numbers, bank pin details, or mobile money security credentials on our local servers. Payment processing is end-to-end encrypted using 256-bit SSL technology in accordance with international banking security standards.
         </p>
 
-        <h2 style="color: #FFF; font-size: 1.5rem; margin-bottom: 1rem;">4. Cookie Policy</h2>
+        <h2 id="cookies" style="color: #FFF; font-size: 1.5rem; margin-bottom: 1rem;">4. Cookie Policy</h2>
         <p style="margin-bottom: 1rem;">
-          Cookies are small text files stored on your browser or device when you visit our website. We use cookies and similar browser storage technologies (`localStorage`) to enhance user experience:
+          Cookies are small text files stored on your browser or device when you visit our website. We use cookies and similar browser storage technologies (<code style="background: rgba(255,255,255,0.08); padding: 0.1rem 0.4rem; border-radius: 6px; color: #FFF;">localStorage</code>) to enhance user experience:
         </p>
-        <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem; list-style-type: disc;">
+        <ul style="padding-left: 1.5rem; margin-bottom: 1.25rem; list-style-type: disc;">
           <li style="margin-bottom: 0.5rem;"><strong style="color: #FFF;">Essential Cookies:</strong> Required for fundamental site security, page navigation, and smooth modal overlays (including donation triggers).</li>
           <li style="margin-bottom: 0.5rem;"><strong style="color: #FFF;">Functional Preferences:</strong> Remembers your chosen donation currency (USD, NGN, MWK, GBP, EUR) and cookie consent status so you don’t have to re-enter them on repeat visits.</li>
-          <li style="margin-bottom: 0.5rem;"><strong style="color: #FFF;">Performance &amp; Security:</strong> Helps protect against spam and bot attacks on our contact forms and donation modals.</li>
+          <li style="margin-bottom: 0.5rem;"><strong style="color: #FFF;">Performance &amp; Security:</strong> Helps protect against spam and bot attacks on our contact forms and donation flows.</li>
         </ul>
+
+        <div class="cookie-pref-box">
+          <div>
+            <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem;">Your Current Cookie Preference:</div>
+            <span id="cookie-consent-status" class="cookie-status-pill" data-state="unset">Checking…</span>
+          </div>
+          <button type="button" class="btn btn-primary open-cookie-settings" style="padding: 0.6rem 1.25rem; font-size: 0.85rem;">Manage Cookie Settings</button>
+        </div>
 
         <h2 style="color: #FFF; font-size: 1.5rem; margin-bottom: 1rem;">5. Information We Collect</h2>
         <p style="margin-bottom: 1rem;">We may collect personal information that you voluntarily provide to us when you:</p>
@@ -217,6 +225,7 @@
             <li><a href="../media/">Media Gallery</a></li>
             <li><a href="../contact/">Contacts</a></li>
             <li><a href="../privacy/">Privacy Policy</a></li>
+            <li><a href="#cookies" class="open-cookie-settings">Cookie Settings</a></li>
           </ul>
         </div>
       </div>
@@ -228,6 +237,6 @@
     </div>
   </footer>
 
-  <script src="../script.js"></script>
+  <script src="../script.js?v=12"></script>
 </body>
 </html>

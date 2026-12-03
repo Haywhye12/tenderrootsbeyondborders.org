@@ -1016,8 +1016,8 @@ h1, h2, h3, h4, h5, h6 {
   padding: 2.25rem;
   position: relative;
   overflow: hidden;
-  transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  transform: none !important;
+  transition: background var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .card-glass::before {
@@ -1036,6 +1036,7 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--bg-card-hover);
   border-color: var(--glass-border-active);
   box-shadow: var(--shadow-card), var(--shadow-glow);
+  transform: none !important;
 }
 
 .card-glass:hover::before {
@@ -3234,6 +3235,44 @@ select.donation-form-control option,
 /* ==========================================================================
    DEDICATED /DONATE/ PAGE STYLES
    ========================================================================== */
+/* Keep donate page sections, columns, and backgrounds completely static and stable */
+.page-donate .reveal,
+.page-donate .reveal-left,
+.page-donate .reveal-right {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.page-donate .ambient-glow {
+  animation: none !important;
+  transform: none !important;
+}
+
+.page-donate .page-parallax-bg {
+  transform: none !important;
+}
+
+.page-donate .card-glass,
+.page-donate .donate-info-card,
+.page-donate .donate-card-wrap,
+.page-donate .donate-page-grid,
+.page-donate .donate-info-col,
+.page-donate .donate-form-col {
+  transform: none !important;
+  perspective: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+  -webkit-transform: none !important;
+}
+
+.page-donate .card-glass:hover,
+.page-donate .donate-info-card:hover,
+.page-donate .donate-card-wrap:hover {
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
 .donate-page-grid {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -3422,9 +3461,38 @@ select.donation-form-control option,
   border-color: #34D399;
 }
 
+.donate-info-card,
+.donate-card-wrap {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  position: relative;
+  overflow: hidden;
+  transform: none !important;
+  perspective: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+  transition: background var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.donate-info-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--glass-border-active);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  transform: none !important;
+}
+
 .donate-card-wrap {
   border-color: var(--glass-border-active);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 35px rgba(16, 185, 129, 0.22);
+  transform: none !important;
+}
+
+.donate-card-wrap:hover {
+  transform: none !important;
 }
 
 .frequency-toggle-wrap {
@@ -3538,22 +3606,45 @@ select.donation-form-control option,
   transform: translateY(0);
 }
 .cookie-banner-card {
+  position: relative;
   background: rgba(13, 27, 42, 0.94);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6), 0 0 20px rgba(16, 185, 129, 0.15);
   border-radius: 20px;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 2.25rem 1.25rem 1.5rem;
   display: flex;
   align-items: center;
   gap: 1.25rem;
+}
+.cookie-close-btn {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.7rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.cookie-close-btn:hover {
+  color: #FFF;
+  background: rgba(255, 255, 255, 0.1);
 }
 @media (max-width: 640px) {
   .cookie-banner-card {
     flex-direction: column;
     text-align: center;
     gap: 1rem;
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+  .cookie-text-wrap {
+    flex-direction: column;
   }
 }
 .cookie-text-wrap {
@@ -3573,6 +3664,8 @@ select.donation-form-control option,
   display: flex;
   gap: 0.6rem;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 .cookie-btn {
   font-size: 0.85rem;
@@ -3581,6 +3674,9 @@ select.donation-form-control option,
   border-radius: 50px;
   cursor: pointer;
   transition: all 0.25s ease;
+}
+.cookie-btn.is-selected {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7), 0 4px 15px rgba(16, 185, 129, 0.35);
 }
 .cookie-btn-primary {
   background: var(--primary-emerald);
@@ -3598,6 +3694,35 @@ select.donation-form-control option,
 }
 .cookie-btn-outline:hover {
   background: rgba(255, 255, 255, 0.16);
+}
+.cookie-pref-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.75rem;
+}
+.cookie-status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFF;
+}
+.cookie-status-pill[data-state="accepted"] {
+  background: rgba(16, 185, 129, 0.22);
+  color: var(--accent-mint);
+}
+.cookie-status-pill[data-state="essential"] {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FCD34D;
 }
 
 
