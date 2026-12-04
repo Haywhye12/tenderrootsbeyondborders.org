@@ -593,6 +593,15 @@ document.addEventListener('DOMContentLoaded', () => {
             location: 'Ilorin, Kwara State, Nigeria',
             bio: 'Medical Laboratory Technician, author of Lively Hope, and co-anchor of Peaceful Home Ministries dedicated to mentoring widows and vulnerable families.',
             image: '../images/olawumi_oladimeji.jpg'
+          },
+          {
+            id: 'adebola',
+            name: 'Pastor Mrs. Adebola Attah',
+            role: 'Co-ordinator, Kuje, Abuja Chapter, Nigeria',
+            category: 'coordinators',
+            location: 'Kuje, Abuja FCT, Nigeria',
+            bio: 'Pastor, educator, Proprietor of Ronacs International School (Kuje, Abuja), and a voice of hope for widows, widowers, and the less privileged.',
+            image: '../images/adebola_attah.jpg'
           }
         ];
       }

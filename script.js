@@ -323,6 +323,12 @@ const teamData = {
     tag: "Co-ordinator, Ilorin Chapter, Nigeria — Regional Leadership",
     image: "images/olawumi_oladimeji.jpg",
     description: `Olawumi Foyinshade Oladimeji is an Associate Member of the Nigeria Institute of Technology and a practicing Medical Laboratory Technician with approximately two decades of clinical experience in the Nigerian civil service.<br><br>She is the author of <i>Lively Hope: A Widow's Testimony of God's Faithfulness In and Out of Season</i>, a book inspired by her personal experiences to encourage and strengthen others.<br><br>She is passionate about mentoring and supporting widows, widowers, and single parents as they rebuild their lives following bereavement, marital disappointments, and abandonment.<br><br>Together with her husband, Rev. Dr. Samuel Olu Oladimeji, she anchors Peaceful Home Ministries, through which they present a weekly radio broadcast promoting godly homes and peaceful family relationships.<br><br>She currently serves as the Coordinator of Tender Roots Beyond Borders Inc., Ilorin Chapter, where she is committed to promoting hope, compassion, and practical support for vulnerable families.<br><br>Her life and service are guided by her faith in God and her conviction that everyone deserves hope, dignity, and an opportunity for a better tomorrow.`
+  },
+  adebola: {
+    title: "Pastor Mrs. Adebola Attah",
+    tag: "Co-ordinator, Kuje, Abuja Chapter, Nigeria — Regional Leadership",
+    image: "images/adebola_attah.jpg",
+    description: `<i>A Woman Raised to Lift Others</i><br><br>Pastor Mrs. Adebola Attah is a woman of faith, compassion, and uncommon strength. She is a pastor, an educator, a mother, and a voice of hope for widows, widowers, and the less privileged in Kuje Area Council, Abuja FCT, and beyond.<br><br>Her life is a testimony that a woman can rise, build, and still bend down to lift others.<br><br>Driven by her love for people, Adebola pursued her studies in Educational Psychology from the University of Abuja. She is happily married to Pastor Timothy Attah, a man of God with a shared vision for service and community transformation. They are blessed with two children.<br><br>Adebola Attah is currently the Proprietor of Ronacs International School, Kuje, Abuja. She is also the Coordinator of Tender Roots Beyond Borders Inc., Abuja Chapter.<br><br><strong>Her core belief:</strong> <i>“A widow does not need pity. She needs opportunity, support, and someone who believes she can rise again.”</i>`
   }
 };
 
